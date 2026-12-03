@@ -18,6 +18,7 @@ jobs:
       - run: npm ci
       - run: npm -w lambda test
       - run: npm -w infra test
+      - run: npm -w site test
 
   typecheck:
     name: Typecheck

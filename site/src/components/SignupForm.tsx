@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
+import { trackEvent } from "@/lib/analytics";
 
 interface SignupFormProps {
   ctaText: string;
@@ -23,14 +24,17 @@ export default function SignupForm({
   >("idle");
   const [errorMessage, setErrorMessage] = useState("");
   const [verificationRequired, setVerificationRequired] = useState(false);
+  const signupStarted = useRef(false);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const verified = params.get("verified");
     if (verified === "true") {
       setStatus("verified");
+      trackEvent("email_verified");
     } else if (verified === "false") {
       setStatus("verification-failed");
+      trackEvent("verification_failed");
     }
   }, []);
 
@@ -51,12 +55,16 @@ export default function SignupForm({
       }
 
       const data = await res.json();
-      setVerificationRequired(data.verificationRequired === true);
+      const needsVerification = data.verificationRequired === true;
+      setVerificationRequired(needsVerification);
+      trackEvent("generate_lead", { verification_required: needsVerification });
       setStatus("success");
       setEmail("");
     } catch (err) {
+      const message = err instanceof Error ? err.message : "Something went wrong";
       setStatus("error");
-      setErrorMessage(err instanceof Error ? err.message : "Something went wrong");
+      setErrorMessage(message);
+      trackEvent("signup_error", { error_message: message });
     }
   }
 
@@ -128,6 +136,12 @@ export default function SignupForm({
           placeholder="you@example.com"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
+          onFocus={() => {
+            if (!signupStarted.current) {
+              signupStarted.current = true;
+              trackEvent("signup_start");
+            }
+          }}
           disabled={status === "loading"}
           className="flex-1 rounded-xl border border-muted/25 bg-surface px-5 py-3.5 text-sm text-foreground font-body outline-none transition-all duration-200 placeholder:opacity-40 focus:border-primary/40 focus:ring-1 focus:ring-primary/30 disabled:opacity-50"
         />

@@ -1,8 +1,11 @@
 import type { Metadata, Viewport } from "next";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import { loadConfig } from "@/lib/config";
+import { getGaId } from "@/lib/analytics";
 import "./globals.css";
 
 const config = loadConfig();
+const gaId = getGaId();
 
 export const metadata: Metadata = {
   title: `${config.brandName} — Coming Soon`,
@@ -58,6 +61,7 @@ export default function RootLayout({
       >
         {children}
       </body>
+      {gaId && <GoogleAnalytics gaId={gaId} />}
     </html>
   );
 }

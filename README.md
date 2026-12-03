@@ -128,6 +128,26 @@ CREATE TABLE signups (
 
 If you later enable email verification, apply the migration in `docs/postgres-migration.sql`.
 
+## Google Analytics (optional)
+
+GA4 is enabled only when `NEXT_PUBLIC_GA_MEASUREMENT_ID` is set at build time. Without it, no GA script is loaded (local dev and PR builds stay clean).
+
+**Deploying via GitHub Actions:** add a repository *variable* (Settings → Secrets and variables → Actions → Variables) named `GA_MEASUREMENT_ID` with your `G-XXXXXXXXXX` ID. The Measurement ID is public by design (it ships in your page's HTML), so a variable is appropriate; keeping it out of the repo just means forks don't report into your property.
+
+**Deploying locally:** `NEXT_PUBLIC_GA_MEASUREMENT_ID=G-XXXXXXXXXX npm -w site run build`
+
+Page views, scroll depth, and outbound clicks (e.g. the GitHub links) come from GA4 Enhanced Measurement. The signup form also sends:
+
+| Event | When |
+|---|---|
+| `signup_start` | First focus on the email input |
+| `generate_lead` | Successful signup (`verification_required` param) |
+| `signup_error` | Signup request failed (`error_message` param) |
+| `email_verified` | User lands with `?verified=true` |
+| `verification_failed` | User lands with `?verified=false` |
+
+Mark `generate_lead` (and `email_verified` if verification is on) as Key events in GA. No email addresses or other PII are sent. If you have EU/UK visitors, you may need a cookie consent banner.
+
 ## Email Verification
 
 When `emailVerification.enabled` is true, signups receive a verification link via SES before their address is published to SNS. Duplicate emails and invalid/expired tokens are handled automatically.

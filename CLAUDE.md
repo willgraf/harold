@@ -45,6 +45,9 @@ The `--site-*` prefix prevents collision with Tailwind's `@theme` namespace. All
 
 The site uses `output: 'export'` (static HTML only — no SSR, no API routes, no dynamic server features). `SignupForm` is the only `"use client"` component; everything else is server-rendered at build time. SignupForm reads `?verified=true|false` from the URL on mount to show verification status after redirect from the verify endpoint.
 
+### Analytics (site)
+Google Analytics via `@next/third-parties`, enabled only when `NEXT_PUBLIC_GA_MEASUREMENT_ID` is set at build time (CI: repo variable `GA_MEASUREMENT_ID` → Build step in `deploy.yml`). `site/src/lib/analytics.ts` validates the ID and exposes `trackEvent()`, which waits for `window.gtag` to exist — use it instead of `sendGAEvent`, which drops events fired before the afterInteractive GA script runs. Never send PII (emails) in events.
+
 ### Repository Pattern (lambda)
 `lambda/repositories/index.ts` defines the `SignupRepository` interface and `createRepository()` factory. The factory reads `STORAGE_BACKEND` env var and returns either `DynamoDBSignupRepository` or `PostgresSignupRepository`. Both implement:
 - `saveSignup(record) → Promise<boolean>` — `true` = new signup, `false` = duplicate email (de-duplication at storage layer)

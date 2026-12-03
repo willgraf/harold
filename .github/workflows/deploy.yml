@@ -28,6 +28,8 @@ jobs:
           npm -w infra test
 
       - name: Build
+        env:
+          NEXT_PUBLIC_GA_MEASUREMENT_ID: ${{ vars.GA_MEASUREMENT_ID }}
         run: |
           npm -w lambda run build
           npm -w site run build
