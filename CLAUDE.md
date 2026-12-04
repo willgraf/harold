@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Harold is a scaffold for deploying "Coming Soon / Join the Waitlist" landing pages on AWS. Developers clone the repo, edit two YAML config files (`site/config.yaml` for branding, `infra/config.yaml` for infrastructure), and deploy with CDK.
 
-**Requires Node 22** (see `.nvmrc`).
+**Requires Node 24** (see `.nvmrc`).
 
 ## Commands
 
