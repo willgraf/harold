@@ -132,7 +132,7 @@ If you later enable email verification, apply the migration in `docs/postgres-mi
 
 GA4 is enabled only when `NEXT_PUBLIC_GA_MEASUREMENT_ID` is set at build time. Without it, no GA script is loaded (local dev and PR builds stay clean).
 
-**Deploying via GitHub Actions:** add a repository *variable* (Settings → Secrets and variables → Actions → Variables) named `GA_MEASUREMENT_ID` with your `G-XXXXXXXXXX` ID. The Measurement ID is public by design (it ships in your page's HTML), so a variable is appropriate; keeping it out of the repo just means forks don't report into your property.
+**Deploying via GitHub Actions:** add a repository *secret* (Settings → Secrets and variables → Actions → Secrets) named `GA_MEASUREMENT_ID` with your `G-XXXXXXXXXX` ID. It must be a secret, not a variable, because the deploy workflow reads it from `secrets`. The Measurement ID itself is public by design (it ships in your page's HTML); keeping it out of the repo just means forks don't report into your property.
 
 **Deploying locally:** `NEXT_PUBLIC_GA_MEASUREMENT_ID=G-XXXXXXXXXX npm -w site run build`
 
