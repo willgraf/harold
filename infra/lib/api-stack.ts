@@ -55,7 +55,7 @@ export class ApiStack extends cdk.Stack {
     const signupHandler = new nodejs.NodejsFunction(this, "SignupHandler", {
       entry: path.join(__dirname, "..", "..", "..", "lambda", "handler.ts"),
       handler: "handler",
-      runtime: lambda.Runtime.NODEJS_22_X,
+      runtime: lambda.Runtime.NODEJS_24_X,
       environment: {
         STORAGE_BACKEND: config.storageBackend,
         SNS_TOPIC_ARN: signupTopic.topicArn,

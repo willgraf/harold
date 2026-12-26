@@ -2,7 +2,7 @@
 
 The launch page builder that heralds your next big thing. (His friends call him Harold.)
 
-A scaffold for deploying "Coming Soon / Join the Waitlist" landing pages on AWS. Edit two YAML config files, deploy with CDK, and start collecting emails. Requires **Node 22**.
+A scaffold for deploying "Coming Soon / Join the Waitlist" landing pages on AWS. Edit two YAML config files, deploy with CDK, and start collecting emails. Requires **Node 24**.
 
 ## Quick Start
 
